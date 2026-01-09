@@ -161,45 +161,10 @@ function outDivForm() {
         <!-- таблица -->
         <div id="content">
             <?php
-            // выбран content не выбран тип верстки оба
-            if(isset($_GET['content']) && !isset($_GET['html_type'])) {
-                echo '<div class="both-layouts">';
-                echo '<h2>Таблица умножения на ' . $_GET['content'] . ' (оба варианта)</h2>';
-                
-                echo '<div class="layout-section">';
-                echo '<h3>Табличная верстка:</h3>';
-                // табличная верстка
-                $n = $_GET['content'];
-                echo '<table class="two-column-table both">';
-                echo '<tr><th>Умножение</th><th>Результат</th></tr>';
-                for($i = 2; $i <= 9; $i++) {
-                    echo '<tr>';
-                    echo '<td>' . outNumAsLink($n) . ' × ' . outNumAsLink($i) . '</td>';
-                    echo '<td>' . outNumAsLink($n * $i) . '</td>';
-                    echo '</tr>';
-                }
-                echo '</table>';
-                echo '</div>';
-                
-                echo '<div class="layout-section">';
-                echo '<h3>Блочная верстка:</h3>';
-                // блочная верстка
-                echo '<div class="block-example">';
-                for($i = 2; $i <= 9; $i++) {
-                    echo outNumAsLink($n) . ' × ' . outNumAsLink($i) . ' = ' . outNumAsLink($n * $i);
-                    if($i < 9) echo '<br>';
-                }
-                echo '</div>';
-                echo '</div>';
-                
-                echo '</div>';
+            if(!isset($_GET['html_type']) || $_GET['html_type'] == 'TABLE') {
+                outTableForm();
             } else {
-                // обычный выбор
-                if(!isset($_GET['html_type']) || $_GET['html_type'] == 'TABLE') {
-                    outTableForm();
-                } else {
-                    outDivForm();
-                }
+                outDivForm();
             }
             ?>
         </div>
